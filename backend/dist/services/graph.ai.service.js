@@ -27,11 +27,16 @@ const State = new StateSchema({
     }),
 });
 const solutionNode = async (state) => {
-    const input = state.messages[0].content;
-    const [mistral_solution, cohere_solution] = await Promise.all([
+    const input = state.messages?.[0]?.content;
+    if (!input) {
+        throw new Error("Invalid input");
+    }
+    const results = await Promise.allSettled([
         mistralModel.invoke(input),
         cohereModel.invoke(input),
     ]);
+    const mistral_solution = results[0]?.status === "fulfilled" ? results[0].value : { content: "Error generating response" };
+    const cohere_solution = results[1]?.status === "fulfilled" ? results[1].value : { content: "Error generating response" };
     return {
         mistral_answer: mistral_solution.content,
         cohere_answer: cohere_solution.content,
