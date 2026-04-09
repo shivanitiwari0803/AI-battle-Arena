@@ -2,9 +2,15 @@ import express from "express";
 import useGraph from "./services/graph.ai.service.js"
 import fs from "fs";
 import path from "path";
+import cors from "cors";
 
 const app = express()
 app.use(express.json())
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  credentials: true
+}));
 
 const HISTORY_FILE = path.join(process.cwd(), "history.json");
 
@@ -23,16 +29,7 @@ const saveHistory = (record: any) => {
   fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2));
 };
 
-// Simple CORS middleware
-app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
-  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  if (req.method === "OPTIONS") {
-    return res.sendStatus(200);
-  }
-  next();
-});
+
 
 app.get("/health", (req,res)=>{
     res.status(200).json({
