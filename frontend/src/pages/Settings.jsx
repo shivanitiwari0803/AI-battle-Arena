@@ -2,8 +2,9 @@ import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
-import { Moon, Sun, Monitor, Bell, Shield, LogOut, User, Globe } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import API_URL from '../config/api';
 
 const Settings = () => {
   const { theme, toggleTheme } = useTheme();
@@ -66,7 +67,7 @@ const Settings = () => {
             <button
               onClick={async () => {
                 if (window.confirm('Archive all results?')) {
-                  await fetch('http://localhost:3000/archive', { method: 'POST' });
+                  await fetch(`${API_URL}/archive`, { method: 'POST' });
                   navigate('/history');
                 }
               }}

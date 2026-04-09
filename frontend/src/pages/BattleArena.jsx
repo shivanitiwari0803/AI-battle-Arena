@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Swords, Trophy, Sparkles, TrendingUp, Info } from 'lucide-react';
 import AIModelCard from '../components/AIModelCard';
 import BattleInput from '../components/BattleInput';
+import API_URL from '../config/api';
 
 const BattleArena = () => {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ const BattleArena = () => {
     });
 
     try {
-      const response = await fetch('http://localhost:3000/use-graph', {
+      const response = await fetch(`${API_URL}/use-graph`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userMessage: prompt })

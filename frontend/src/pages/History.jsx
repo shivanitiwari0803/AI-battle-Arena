@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Ghost, Trophy, Medal, Calendar, Trash2 } from 'lucide-react';
+import API_URL from '../config/api';
 
 const History = () => {
   const [history, setHistory] = useState([]);
@@ -14,7 +15,7 @@ const History = () => {
 
   const fetchHistory = async () => {
     try {
-      const response = await fetch('http://localhost:3000/history');
+      const response = await fetch(`${API_URL}/history`);
       const data = await response.json();
       setHistory(data);
     } catch (error) {
@@ -27,7 +28,7 @@ const History = () => {
   const archiveAll = async () => {
     if (window.confirm('Are you sure you want to archive all results?')) {
       try {
-        await fetch('http://localhost:3000/archive', { method: 'POST' });
+        await fetch(`${API_URL}/archive`, { method: 'POST' });
         fetchHistory();
       } catch (error) {
         console.error('Failed to archive:', error);
