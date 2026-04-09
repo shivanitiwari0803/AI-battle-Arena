@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Ghost, Trophy, Medal, Calendar, Trash2 } from 'lucide-react';
-import API_URL from '../config/api';
+import API_URL from './api';
 
 const History = () => {
   const [history, setHistory] = useState([]);

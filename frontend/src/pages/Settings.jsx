@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 import { Globe } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import API_URL from '../config/api';
+import API_URL from './api';
 
 const Settings = () => {
   const { theme, toggleTheme } = useTheme();

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Swords, Trophy, Sparkles, TrendingUp, Info } from 'lucide-react';
 import AIModelCard from '../components/AIModelCard';
 import BattleInput from '../components/BattleInput';
-import API_URL from '../config/api';
+import API_URL from './api';
 
 const BattleArena = () => {
   const navigate = useNavigate();
