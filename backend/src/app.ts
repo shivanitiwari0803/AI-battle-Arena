@@ -66,7 +66,7 @@ app.post("/use-graph", async (req, res) => {
     res.json({ result });
   } catch (error) {
     console.error("error occurred:", error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: (error as Error).message });
   }
 });
 

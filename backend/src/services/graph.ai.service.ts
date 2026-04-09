@@ -21,7 +21,7 @@ const State = new StateSchema({
   cohere_answer: new ReducedValue(z.string().default(""), {
     reducer: (current, next) => next,
   }),
-  
+
   judge_result: new ReducedValue(
     z
       .object({
@@ -43,19 +43,24 @@ const State = new StateSchema({
 });
 
 const solutionNode: GraphNode<typeof State> = async (state) => {
-  const input = state.messages[0].content as string;
+  const input = state.messages?.[0]?.content as string;
 
-  const [mistral_solution, cohere_solution] = await Promise.all([
-    mistralModel.invoke(input),
-    cohereModel.invoke(input),
-  ]);
+  if (!input) {
+    throw new Error("Invalid input");
+  }
+  const results = await Promise.allSettled([
+  mistralModel.invoke(input),
+  cohereModel.invoke(input),
+]);
+
+  const mistral_solution = results[0]?.status === "fulfilled" ? results[0].value : { content: "Error generating response" };
+  const cohere_solution = results[1]?.status === "fulfilled" ? results[1].value : { content: "Error generating response" };
 
   return {
     mistral_answer: mistral_solution.content as string,
     cohere_answer: cohere_solution.content as string,
   };
 };
-
 const judgeNode: GraphNode<typeof State> = async (state) => {
   const { mistral_answer, cohere_answer } = state;
 
@@ -109,11 +114,11 @@ Format:
         reason: String(parsed?.reason) || "Evaluation failed to generate specific reasoning.",
       };
     } catch (err) {
-      return { 
-        mistral_score: 0, 
-        cohere_score: 0, 
-        winner: "Tie" as const, 
-        reason: "Critical Error: Could not parse judge evaluation." 
+      return {
+        mistral_score: 0,
+        cohere_score: 0,
+        winner: "Tie" as const,
+        reason: "Critical Error: Could not parse judge evaluation."
       };
     }
   };
