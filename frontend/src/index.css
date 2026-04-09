@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chinese-black: var(--bg-color);
+  --color-dark-jungle: var(--card-color);
+  --color-jet: #3A3534;
+  --color-coffee: #724B39;
+  --color-antique-brass: var(--text-primary);
+  --color-light-bg: #F5F7F8;
+  --color-light-card: #FFFFFF;
+  --color-light-text: #1A1A1A;
+
+  --font-outfit: "Outfit", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+
+  --animate-blob: float-blob 10s infinite alternate ease-in-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  --bg-color: #0C1519;
+  --card-color: #162127;
+  --text-primary: #CF9D7B;
+  --border-color: rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root.light {
+  --bg-color: #F5F7F8;
+  --card-color: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+@keyframes float-blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    @apply overflow-hidden font-outfit uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: color-mix(in srgb, var(--color-dark-jungle), transparent 40%);
+    @apply backdrop-blur-2xl border border-white/5;
+  }
+  
+  .glow-brass {
+    box-shadow: 0 0 30px -5px rgba(207, 157, 123, 0.4);
+  }
+
+  .glow-coffee {
+    box-shadow: 0 0 30px -5px rgba(114, 75, 57, 0.4);
+  }
+
+  .gaming-gradient {
+    background: linear-gradient(135deg, var(--color-antique-brass), var(--color-coffee));
+  }
+
+  .text-gradient {
+    background: linear-gradient(to right, var(--color-antique-brass), var(--color-coffee));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background-color: color-mix(in srgb, var(--color-chinese-black), transparent 50%);
+    @apply rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--color-antique-brass), transparent 80%);
+    @apply rounded-full hover:bg-antique-brass/30 transition-colors;
+  }
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Typography Overrides for better punch */
+h1, h2, h3 {
+  @apply font-space font-black italic tracking-tighter;
+}
