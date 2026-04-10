@@ -8,26 +8,36 @@ const app = express()
 app.use(express.json())
 
 app.use(cors({
-  origin: "*",
+  origin: (origin, callback) => {
+    // Allow any origin to connect, which is safer for debugging deployment
+    // but correctly handles the credentials requirement.
+    callback(null, true);
+  },
   credentials: true
 }));
 
 const HISTORY_FILE = path.join(process.cwd(), "history.json");
 
 const getHistory = () => {
-  if (!fs.existsSync(HISTORY_FILE)) return [];
   try {
+    if (!fs.existsSync(HISTORY_FILE)) return [];
     return JSON.parse(fs.readFileSync(HISTORY_FILE, "utf-8"));
   } catch (e) {
+    console.error("Failed to read history:", e);
     return [];
   }
 };
 
 const saveHistory = (record: any) => {
-  const history = getHistory();
-  history.unshift(record);
-  fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2));
+  try {
+    const history = getHistory();
+    history.unshift(record);
+    fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2));
+  } catch (e) {
+    console.error("Failed to save history (environment might be read-only):", e);
+  }
 };
+
 
 
 

@@ -28,16 +28,26 @@ const BattleArena = () => {
     });
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 60000); // 60 second timeout
+
       const response = await fetch(`${API_URL}/use-graph`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userMessage: prompt })
+        body: JSON.stringify({ userMessage: prompt }),
+        signal: controller.signal
       });
+
+      clearTimeout(timeoutId);
 
       if (!response.ok) throw new Error('Battle Link Failed');
       
       const data = await response.json();
       const { result } = data;
+
+      if (!result || !result.judge) {
+        throw new Error('Incomplete battle data received');
+      }
 
       // Navigate to solution page with the results
       navigate('/solution', { 
@@ -47,11 +57,12 @@ const BattleArena = () => {
         } 
       });
       
-      setBattleState(prev => ({ ...prev, loading: false }));
     } catch (error) {
       console.error("Battle Error:", error);
+      alert(error.name === 'AbortError' ? "Battle Timed Out (Neural link too slow)" : "Battle Failed to Initialize");
       setBattleState(prev => ({ ...prev, loading: false }));
     }
+
   };
 
   return (
